@@ -1,0 +1,1 @@
+export default function Loading() { return <div role="status" aria-label="بيحمل"><div className="mb-6 h-10 w-52 animate-pulse rounded-paper bg-white" /><div className="h-96 animate-pulse rounded-paper bg-white" /></div>; }

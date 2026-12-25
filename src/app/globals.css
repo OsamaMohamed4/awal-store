@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Lalezar"; font-display: swap; src: url("@fontsource/lalezar/files/lalezar-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Lalezar"; font-display: swap; src: url("@fontsource/lalezar/files/lalezar-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Alexandria"; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Alexandria"; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+
+/*
+ * هوية "أول الشهر": نتيجة الحائط المصرية.
+ * ink = حبر الطباعة، red = يوم الجمعة وبيتستخدم للخصم بس، month = لون ورق الشهر وبيتغير مع كل حملة من لوحة الإدارة.
+ */
+@theme {
+  --color-ink: #1d1a5b;
+  --color-ink-soft: #53507f;
+  --color-wall: #eef0f8;
+  --color-line: #d3d6ea;
+  --color-red: #d9143a;
+  --color-ok: #0b7a5b;
+  --color-month: var(--month, #7fe0c3);
+  --font-sans: "Alexandria", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Lalezar", "Alexandria", sans-serif;
+  --radius-paper: 6px;
+  --radius-ctl: 9px;
+  --shadow-paper: 0 1px 0 #1d1a5b1a, 0 14px 28px -18px #1d1a5b66;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: 15px; line-height: 1.7; }
+  h1, h2, h3, .display { @apply font-display font-normal; line-height: 1.12; text-wrap: balance; }
+  button, [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--color-month); color: var(--color-ink); }
+  input, select, textarea { font: inherit; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-ctl border-2 px-5 py-2 text-center text-[15px] leading-tight font-semibold transition-[background-color,color,border-color,transform] duration-150 active:translate-y-px disabled:opacity-50; }
+  .btn-ink { @apply border-ink bg-ink text-white hover:border-[#322d8f] hover:bg-[#322d8f]; }
+  .btn-line { @apply border-ink bg-white text-ink hover:bg-ink hover:text-white; }
+  .btn-red { @apply border-red bg-white text-red hover:bg-red hover:text-white; }
+  .btn-ghost { @apply border-transparent bg-transparent text-ink hover:bg-wall; }
+  .btn-sm { @apply min-h-9 px-3 py-1 text-[13px]; }
+  .field { @apply block w-full min-h-11 rounded-ctl border-2 border-line bg-white px-3 py-2 text-ink transition-colors placeholder:text-ink-soft/70 hover:border-ink-soft focus:border-ink focus:outline-none; }
+  .field[aria-invalid="true"] { @apply border-red; }
+  .label { @apply mb-1 block text-[14px] font-semibold; }
+  .err { @apply mt-1 text-[13px] font-medium text-red; }
+  .link { @apply font-semibold underline decoration-2 underline-offset-4 decoration-month hover:decoration-ink; }
+  .panel { @apply rounded-paper border border-line bg-white; }
+
+  /* ورقة النتيجة: تجليد بخرمين من فوق وحافة مقطوعة من تحت */
+  .sheet { position: relative; background: #fff; filter: drop-shadow(0 18px 22px rgb(29 26 91 / .22)); }
+  .sheet-torn { --z: 14px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; }
+  /* علامة الخصم: ورقة صغيرة مقطوعة */
+  .tag { @apply inline-flex flex-col items-center bg-red px-2.5 pt-1.5 pb-3 font-display leading-none text-white; --z: 8px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; }
+  .day-done { background: linear-gradient(to top left, transparent calc(50% - 1px), rgb(29 26 91 / .4) calc(50% - 1px), rgb(29 26 91 / .4) calc(50% + 1px), transparent calc(50% + 1px)); }
+  .strike-price { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .skeleton { @apply rounded-paper bg-wall; animation: pulse 1.4s ease-in-out infinite; }
+  .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+  .prose-ar { @apply max-w-[70ch] leading-8 whitespace-pre-line; }
+}
+@keyframes pulse { 50% { opacity: .55; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes tear { 0% { transform: rotate(0); } 40% { transform: rotate(-5deg) translateY(10px); } 100% { transform: rotate(0); } }
+@media print { .no-print { display: none !important; } }
