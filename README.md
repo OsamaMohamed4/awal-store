@@ -95,12 +95,11 @@ npm run db:reset -- --yes  # يمسح كل حاجة ويرجع البيانات 
 
 ## النشر على Railway
 
-المشروع فيه `railway.json`، فـ Railway بيعرف لوحده يبني ويشغل ويفحص المتجر.
-
 1. New Project > GitHub Repo واختار الـ repo.
 2. ضيف **Volume** للخدمة على المسار `/data`. من غيره المتجر بيرفض يشتغل عن قصد، عشان بياناتك ماتضيعش.
-3. Settings > Networking > Generate Domain.
-4. افتح سجل النشر (Deploy Logs): هتلاقي بريد الإدارة وكلمة سر عشوائية اتعملت لأول مرة. ادخل بيهم على `/admin` وغير كلمة السر من الإعدادات.
+3. من Settings > Deploy: **Start Command** = `npm run start:prod` و**Healthcheck** = `/api/health`.
+4. Settings > Networking > Generate Domain، وبعدين Deploy.
+5. افتح سجل النشر (Deploy Logs): هتلاقي بريد الإدارة وكلمة سر عشوائية اتعملت لأول مرة. ادخل بيهم على `/admin` وغير كلمة السر من الإعدادات.
 
 مسار قاعدة البيانات والصور وعنوان الموقع بيتظبطوا لوحدهم من الـ Volume والدومين. لو ركبت دومين خاص، ضيف `SITE_URL=https://yourdomain.com`.
 
